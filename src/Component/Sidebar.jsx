@@ -27,13 +27,26 @@ function Sidebar() {
 
       {/* SIDEBAR */}
       <aside className={open ? "sidebar open" : "sidebar"}>
-        <Link to="/" onClick={() => setOpen(false)}>Home</Link>
+        <Link to="/home" onClick={() => setOpen(false)}>Home</Link>
         <Link to="/about" onClick={() => setOpen(false)}>About</Link>
+        <Link to="/team" onClick={() => setOpen(false)}>Team</Link>
         <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
+        <Link to="/users" onClick={() => setOpen(false)}>Users</Link>
+        
+        {/* User-specific links */}
+        {user?.role === "admin" && (
+          <>
+            <div className="sidebar-divider"></div>
+            <Link to="/admin" onClick={() => setOpen(false)} className="admin-link">
+              Admin Dashboard
+            </Link>
+          </>
+        )}
+        
         {user ? (
           <button onClick={handleLogout} className="logout-btn">Logout</button>
         ) : (
-          <Link to="/login" onClick={() => setOpen(false)}>Logout</Link>
+          <Link to="/login" onClick={() => setOpen(false)}>Login</Link>
         )}
       </aside>
 

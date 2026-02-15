@@ -1,94 +1,117 @@
 .about-section {
-  padding: 60px 20px;
-  max-width: 1100px;
+  padding: 80px 20px;
+  max-width: 1200px;
   margin: 0 auto;
   font-family: 'Segoe UI', sans-serif;
-  color: #222;
+  color: #f8fafc;
 }
 
 .about-section h1 {
   text-align: center;
-  font-size: 42px;
+  font-size: 48px;
   margin-bottom: 20px;
-  color: #2e7d32; /* green theme */
+  color: #22c55e;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .about-intro {
   text-align: center;
   font-size: 18px;
-  line-height: 1.7;
-  margin-bottom: 50px;
-  color: #555;
+  line-height: 1.8;
+  margin-bottom: 60px;
+  color: #94a3b8;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .about-cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
+  justify-content: center;
 }
 
 /* Card styling */
 .about-card {
-  background: linear-gradient(145deg, #e8f5e9, #c8e6c9); /* subtle gradient */
-  padding: 30px 25px;
-  border-radius: 15px;
-  flex: 1 1 300px;
-  max-width: 350px;
-  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.2);
-  transition: transform 0.3s, box-shadow 0.3s;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  padding: 35px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   text-align: left;
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Floating hover effect */
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
 .about-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 35px rgba(46, 125, 50, 0.4);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(34, 197, 94, 0.15);
+}
+
+.about-card:hover::before {
+  transform: scaleX(1);
 }
 
 /* Icon styling */
 .card-icon {
-  font-size: 40px;
-  color: #2e7d32;
-  margin-bottom: 15px;
+  font-size: 42px;
+  color: #22c55e;
+  margin-bottom: 20px;
+  display: block;
 }
 
 /* Heading inside card */
 .about-card h2 {
-  font-size: 26px;
+  font-size: 24px;
   margin-bottom: 15px;
-  color: #1b5e20;
+  color: #f8fafc;
+  font-weight: 600;
 }
 
 /* Paragraphs and list */
 .about-card p,
 .about-card ul {
-  font-size: 16px;
-  color: #333;
+  font-size: 15px;
+  color: #94a3b8;
+  line-height: 1.7;
 }
 
 .about-card ul {
   padding-left: 20px;
+  margin-top: 10px;
 }
 
 .about-card ul li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .about-section h1 {
+    font-size: 36px;
+  }
+
   .about-cards {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    padding: 0 10px;
   }
 
   .about-card {
-    max-width: 90%;
+    padding: 30px 25px;
   }
-}
-
-[data-aos] {
-  opacity: 1 !important; /* AOS will animate opacity */
 }
